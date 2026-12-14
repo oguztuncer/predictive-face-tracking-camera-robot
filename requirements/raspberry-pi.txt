@@ -1,0 +1,3 @@
+# Python 3.11 / Linux. Uyum önerisidir, deney ortamının tam sürüm kilidi değildir.
+numpy>=1.24,<3
+opencv-python-headless>=4.8,<5

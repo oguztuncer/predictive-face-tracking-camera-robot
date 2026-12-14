@@ -1,0 +1,58 @@
+﻿alan,kaynak,tip,rol,eksik,tanım
+session_id,ham,string,Kimlik,0,Kayıt bölümünün kimliği
+frame_id,ham,int64,Kimlik,0,Deney boyunca artan kare numarası
+timestamp_ns,ham,int64,Zaman,0,Son RTP paketinin alıcıda monotonik zamanı (ns)
+rtp_timestamp,ham,int64,Zaman,0,"Kaynak RTP saat sayacı, ns cinsinden değildir"
+elapsed_ms,ham,float64,Zaman,0,Bölümün ilk karesinden geçen süre (ms)
+dt_ms,ham,float64,Zaman,12,Bölüm içindeki önceki kareye uzaklık (ms)
+track_id,ham,int64,Gruplama,21973,"Kesintisiz takip kimliği, kişi kimliği değildir"
+image_width,ham,int64,Geometri,0,Orijinal görüntü genişliği (px)
+image_height,ham,int64,Geometri,0,Orijinal görüntü yüksekliği (px)
+image_path,ham,string,Arşiv,0,Bölüm klasörüne göre JPEG yolu
+image_saved,ham,bool (0/1),Arşiv,0,JPEG yazımı başarılı
+face_detected,ham,bool (0/1),Maske,0,En az bir yüz algılandı
+face_count,ham,int64,Maske,0,YuNet yüz sayısı
+face_x,ham,float64,Girdi,36991,Tekil yüz merkezinin yatay koordinatı (px)
+face_y,ham,float64,Girdi,36991,Tekil yüz merkezinin dikey koordinatı (px)
+bbox_x,ham,float64,Geometri,36991,Kutunun sol kenarı (px)
+bbox_y,ham,float64,Geometri,36991,Kutunun üst kenarı (px)
+bbox_w,ham,float64,Girdi,36991,Kutu genişliği (px)
+bbox_h,ham,float64,Girdi,36991,Kutu yüksekliği (px)
+yunet_confidence,ham,float64,Girdi,36991,Tekil YuNet skoru (0–1)
+yunet_inference_ms,ham,float64,Performans,0,YuNet model çağrısı (ms)
+detection_status,ham,string,Maske,0,Algılama durumu
+tracking_state,ham,string,Maske,0,Takip durumu ve sürekliliği
+tracking_source,ham,string,Maske,0,Takip konumunun kaynağı
+track_x,ham,float64,Karşılaştırma,21973,"Takip merkezi X (px), başlangıçta YuNet"
+track_y,ham,float64,Karşılaştırma,21973,"Takip merkezi Y (px), başlangıçta YuNet"
+flow_points,ham,int64,Girdi,0,Takip noktalarının sayısı
+displacement_x,ham,float64,Alternatif girdi,22610,Yatay LK hareketi (px)
+displacement_y,ham,float64,Alternatif girdi,22610,Dikey LK hareketi (px)
+velocity_x,ham,float64,Girdi,22610,Gerçek zaman farkıyla yatay LK hızı (px/s)
+velocity_y,ham,float64,Girdi,22610,Gerçek zaman farkıyla dikey LK hızı (px/s)
+tracking_ms,ham,float64,Performans,0,Takip aşaması (ms)
+kf_pred_x,ham,float64,Referans,22610,Ölçüm öncesi Kalman konumu X (px)
+kf_pred_y,ham,float64,Referans,22610,Ölçüm öncesi Kalman konumu Y (px)
+kf_x,ham,float64,Referans,21973,Mevcut Kalman konumu X (px)
+kf_y,ham,float64,Referans,21973,Mevcut Kalman konumu Y (px)
+kf_vx,ham,float64,Referans,21973,Kalman yatay hızı (px/s)
+kf_vy,ham,float64,Referans,21973,Kalman dikey hızı (px/s)
+kf_updated,ham,bool (0/1),Referans,0,YuNet ölçümüyle güncelleme yapıldı
+kf_valid,ham,bool (0/1),Referans,0,Geçerli filtre durumu var
+kf_future_x,ham,float64,Referans,21973,"Kalman gelecek tahmini X (px), etiket dışı"
+kf_future_y,ham,float64,Referans,21973,"Kalman gelecek tahmini Y (px), etiket dışı"
+kf_horizon_ms,ham,float64,Ayar,0,Kalman tahmin ufku (ms)
+kalman_ms,ham,float64,Performans,0,Filtre işlem süresi (ms)
+queue_wait_ms,ham,float64,Performans,0,FIFO girişinden çıkışına geçen süre (ms)
+processing_ms,ham,float64,Performans,0,Algılama başlangıcından Kalman sonuna kadar (ms)
+recording_ms,ham,float64,Performans,0,"Kayıt girişinden CSV satır hazırlığına kadar (ms), CSV yazımı hariç"
+recording_run_id,ek,string,Gruplama,0,"Ortak deney kimliği, bölme ve gruplama anahtarı"
+run_dt_ms,ek,float64,Girdi,1,Bölümler dahil önceki kareyle monotonik zaman farkı (ms)
+target_time_ns,ek,int64,Denetim,0,t + 100 milyon ns
+target_x,ek,float64,Hedef,40262,100 ms sonraki YuNet merkezi X (px)
+target_y,ek,float64,Hedef,40262,100 ms sonraki YuNet merkezi Y (px)
+target_status,ek,string,Denetim,0,Hedef üretim sonucu veya ilk ret nedeni
+left_frame_id,ek,int64,Denetim,40262,Gelecekteki sol YuNet dayanağı
+right_frame_id,ek,int64,Denetim,40262,Gelecekteki sağ YuNet dayanağı
+bracket_ms,ek,float64,Denetim,40262,İki dayanak aralığı (ms)
+alpha,ek,float64,Denetim,40262,Sağ dayanağın ağırlığı (0–1)
